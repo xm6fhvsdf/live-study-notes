@@ -1,0 +1,195 @@
+{
+  "home": {
+    "title": "随堂记 · 本地实时学习文档",
+    "homeVisible": true,
+    "asr": "就绪",
+    "llm": "就绪",
+    "devices": [
+      "扬声器 (Realtek(R) Audio)（默认播放设备）",
+      "XG27AQDMES (NVIDIA High Definition Audio)"
+    ],
+    "demoVisible": true,
+    "startDisabled": false,
+    "historyCount": 1
+  },
+  "layoutHome": {
+    "viewport": {
+      "width": 1440,
+      "height": 1100
+    },
+    "document": {
+      "scrollWidth": 1440,
+      "scrollHeight": 1270,
+      "horizontalOverflow": 0
+    },
+    "elements": {
+      ".topbar": {
+        "left": 0,
+        "top": 0,
+        "right": 1440,
+        "bottom": 68,
+        "width": 1440,
+        "height": 68
+      },
+      ".hero-copy": {
+        "left": 94,
+        "top": 120,
+        "right": 847,
+        "bottom": 396,
+        "width": 753,
+        "height": 276
+      },
+      ".setup-card": {
+        "left": 94,
+        "top": 426,
+        "right": 847,
+        "bottom": 1010,
+        "width": 753,
+        "height": 584
+      },
+      ".home-rail": {
+        "left": 899,
+        "top": 110,
+        "right": 1346,
+        "bottom": 904,
+        "width": 447,
+        "height": 794
+      },
+      ".specimen": {
+        "left": 896,
+        "top": 118,
+        "right": 1349,
+        "bottom": 497,
+        "width": 452,
+        "height": 379
+      },
+      ".engine-card": {
+        "left": 899,
+        "top": 511,
+        "right": 1346,
+        "bottom": 822,
+        "width": 447,
+        "height": 311
+      },
+      ".history-section": {
+        "left": 94,
+        "top": 1048,
+        "right": 847,
+        "bottom": 1196,
+        "width": 753,
+        "height": 148
+      }
+    },
+    "outOfViewportHorizontally": [],
+    "startButton": {
+      "left": 123,
+      "top": 902,
+      "right": 818,
+      "bottom": 956,
+      "width": 695,
+      "height": 54
+    },
+    "startButtonFullyAboveFold": true,
+    "deviceSelect": {
+      "left": 123,
+      "top": 640,
+      "right": 818,
+      "bottom": 687,
+      "width": 695,
+      "height": 47
+    },
+    "fonts": {
+      "hero": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", STSong, SimSun, serif",
+      "body": "\"Microsoft YaHei UI\", \"Microsoft YaHei\", \"PingFang SC\", \"Noto Sans SC\", \"Segoe UI\", sans-serif"
+    }
+  },
+  "layoutFinal": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "document": {
+      "scrollWidth": 1440,
+      "scrollHeight": 1000,
+      "horizontalOverflow": 0
+    },
+    "elements": {
+      ".topbar": {
+        "left": 0,
+        "top": 0,
+        "right": 1440,
+        "bottom": 68,
+        "width": 1440,
+        "height": 68
+      },
+      ".session-bar": {
+        "left": 30,
+        "top": 88,
+        "right": 1410,
+        "bottom": 161,
+        "width": 1380,
+        "height": 73
+      },
+      ".workspace": {
+        "left": 30,
+        "top": 174,
+        "right": 1410,
+        "bottom": 978,
+        "width": 1380,
+        "height": 804
+      },
+      "#transcriptPanel": {
+        "left": 30,
+        "top": 174,
+        "right": 514,
+        "bottom": 978,
+        "width": 484,
+        "height": 804
+      },
+      ".notes-panel": {
+        "left": 529,
+        "top": 174,
+        "right": 1410,
+        "bottom": 978,
+        "width": 881,
+        "height": 804
+      },
+      ".summary-card": {
+        "left": 552,
+        "top": 273,
+        "right": 1387,
+        "bottom": 402,
+        "width": 835,
+        "height": 129
+      },
+      "#exportActions": {
+        "left": 1186,
+        "top": 217,
+        "right": 1387,
+        "bottom": 246,
+        "width": 201,
+        "height": 29
+      },
+      ".panel-head": {
+        "left": 31,
+        "top": 175,
+        "right": 513,
+        "bottom": 251,
+        "width": 482,
+        "height": 76
+      }
+    },
+    "outOfViewportHorizontally": [],
+    "workspaceWithinViewport": true,
+    "exportButtonsVisible": true,
+    "documentScrolls": false,
+    "notesScroll": {
+      "clientHeight": 720,
+      "scrollHeight": 1812
+    },
+    "transcriptScroll": {
+      "clientHeight": 686,
+      "scrollHeight": 848
+    }
+  }
+}

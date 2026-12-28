@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="随堂记：把电脑正在播放的视频实时转写并整理成本地学习文档。">
+  <meta name="app-token" content="__APP_TOKEN__">
+  <title>随堂记 · 本地实时学习文档</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="view-home">
+  <a class="skip-link" href="#mainContent">跳到主要内容</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" id="brandLink" aria-label="随堂记 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+          <rect width="36" height="36" rx="11" fill="currentColor"/>
+          <path d="M13.6 11.2v13.6L25.3 18 13.6 11.2Z" fill="#fffdf7"/>
+          <path d="M25.3 10.8v5.4" stroke="#fffdf7" stroke-width="1.7" stroke-linecap="round" opacity=".75"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <strong>随堂记</strong>
+        <small>LOCAL STUDY NOTES</small>
+      </span>
+    </a>
+    <div class="topbar-right">
+      <span class="local-pill"><i aria-hidden="true"></i>本机处理</span>
+      <button type="button" class="ghost-btn" id="homeNavBtn" hidden>我的课程</button>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- ───────────────────────── 首页 / 新建记录 ───────────────────────── -->
+    <section class="view home-view" id="homeView" aria-label="新建实时学习记录">
+      <div class="home-layout">
+        <div class="home-primary">
+          <div class="hero-copy">
+            <div class="eyebrow"><span></span>REAL-TIME · ON-DEVICE</div>
+            <h1>正在播放什么，<br><span class="mark">就记下什么。</span></h1>
+            <p class="lead">播放你的网课、视频或线上会议。随堂记把电脑里的声音实时转成字幕，再边听边整理成能复习的学习文档——从头到尾都在本机完成。</p>
+          </div>
+
+          <section class="setup-card" aria-labelledby="setupHeading">
+            <div class="setup-heading">
+              <div>
+                <span class="section-kicker">开始一节新课</span>
+                <h2 id="setupHeading">先把声音接进来</h2>
+              </div>
+              <span class="head-note">实时转写 · 滚动学案</span>
+            </div>
+
+            <div class="resume-banner" id="resumeBanner" hidden>
+              <span class="resume-pulse" aria-hidden="true"></span>
+              <div>
+                <strong>有一节课正在实时记录中</strong>
+                <span>声音仍在被记录。回到实时页面查看字幕和笔记。</span>
+              </div>
+              <button type="button" class="mini-primary" id="resumeBtn">回到实时记录</button>
+            </div>
+
+            <form id="startForm" autocomplete="off" novalidate>
+              <div class="source-tabs" role="tablist" aria-label="选择声音来源">
+                <button type="button" class="source-tab is-active" data-source="loopback" role="tab" aria-selected="true" id="tabLoopback">
+                  <span class="tab-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12.5" rx="2.2"/><path d="M8 20.5h8M12 17v3.5"/><path d="M10 8.7v4.6l3.7-2.3L10 8.7Z" fill="currentColor" stroke="none"/></svg>
+                  </span>
+                  <span class="tab-copy"><strong>正在播放的视频</strong><small>电脑系统声音 · 网课 / 直播 / 播放器</small></span>
+                  <span class="tab-check" aria-hidden="true">✓</span>
+                </button>
+                <button type="button" class="source-tab" data-source="file" role="tab" aria-selected="false" id="tabFile">
+                  <span class="tab-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.8 8.2M12 4l4.2 4.2"/><path d="M4.5 15v3.2A1.8 1.8 0 0 0 6.3 20h11.4a1.8 1.8 0 0 0 1.8-1.8V15"/></svg>
+                  </span>
+                  <span class="tab-copy"><strong>本地文件</strong><small>视频 / 音频文件 · 按原速回放</small></span>
+                  <span class="tab-check" aria-hidden="true">✓</span>
+                </button>
+              </div>
+
+              <div class="source-fields" id="loopbackFields">
+                <div class="field-topline">
+                  <label for="deviceSelect">监听哪个播放设备？</label>
+                  <button type="button" class="text-btn" id="refreshDevicesBtn">刷新设备</button>
+                </div>
+                <div class="select-wrap">
+                  <select id="deviceSelect" aria-describedby="deviceHint"></select>
+                </div>
+                <p class="field-hint" id="deviceHint">先点“开始实时记录”，再切换到视频窗口播放。听到第一段声音才开始计时，所以切窗口的时间不算进去。</p>
+              </div>
+
+              <div class="source-fields" id="fileFields" hidden>
+                <input type="file" id="fileInput" accept="video/*,audio/*,.mkv,.flv,.m4a,.m4v" hidden>
+                <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="选择或拖入音视频文件">
+                  <span class="drop-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5m0 0L8 9m4-4 4 4"/><path d="M4.5 15v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></svg>
+                  </span>
+                  <div class="drop-copy">
+                    <strong id="dropTitle">拖入视频 / 音频，或点击选择</strong>
+                    <span id="dropHint">MP4、MKV、WebM、MP3、WAV… 原文件只保存在这台电脑</span>
+                  </div>
+                </div>
+                <div class="upload-progress" id="uploadProgress" hidden>
+                  <div class="progress-track"><div id="uploadBar"></div></div>
+                  <span id="uploadLabel">正在读取文件…</span>
+                </div>
+                <p class="field-hint">文件会按原速在后台播放声音，页面实时接收字幕和笔记；这一步不需要声卡，也不依赖外部播放器。</p>
+              </div>
+
+              <div class="field-grid">
+                <label class="field" for="titleInput">
+                  <span>课程名称</span>
+                  <input type="text" id="titleInput" maxlength="80" placeholder="例如：线性代数 · 第 3 讲">
+                </label>
+                <label class="field" for="languageSelect">
+                  <span>讲解语言</span>
+                  <span class="select-wrap">
+                    <select id="languageSelect">
+                      <option value="zh">中文</option>
+                      <option value="en">English</option>
+                      <option value="auto">自动识别</option>
+                    </select>
+                  </span>
+                </label>
+              </div>
+
+              <label class="field" for="hintInput">
+                <span>术语或主题提示 <em>可选</em></span>
+                <input type="text" id="hintInput" maxlength="400" placeholder="例如：梯度下降、学习率、步长——帮模型认准专有名词">
+              </label>
+
+              <button type="submit" class="primary-btn" id="startBtn">
+                <span class="btn-dot" aria-hidden="true"></span>
+                <span id="startBtnLabel">开始实时记录</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+
+              <div class="form-foot">
+                <button type="button" class="text-btn demo-link" id="demoBtn" hidden>没有现成视频？先用示例音频体验 <span aria-hidden="true">↗</span></button>
+                <span class="privacy-mini"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>声音与文字都不离开本机</span>
+              </div>
+            </form>
+          </section>
+
+          <section class="history-section" id="historySection" aria-labelledby="historyHeading">
+            <div class="section-heading">
+              <div>
+                <span class="section-kicker">学习档案</span>
+                <h2 id="historyHeading">继续上次的课</h2>
+              </div>
+              <span class="head-note" id="historyCount">保存在本机</span>
+            </div>
+            <div class="history-list" id="historyList"></div>
+            <div class="history-empty" id="historyEmpty">
+              <span class="history-empty-mark" aria-hidden="true">✦</span>
+              <p>还没有学习记录。第一份学案会出现在这里。</p>
+            </div>
+          </section>
+        </div>
+
+        <aside class="home-rail" aria-label="功能预览与本机引擎状态">
+          <div class="specimen" aria-label="学案效果预览">
+            <div class="specimen-topline"><span>你会得到什么</span><span class="specimen-tag">学案效果预览</span></div>
+            <h3>梯度下降与学习率</h3>
+            <p class="specimen-summary">学习率决定每一步沿负梯度方向走多远：过大容易震荡，过小则收敛很慢。</p>
+            <div class="specimen-rule"></div>
+            <div class="specimen-block">
+              <div class="specimen-num">01</div>
+              <div><strong>核心直觉</strong><p>参数沿着损失函数下降最快的方向更新，步长由学习率控制。</p></div>
+            </div>
+            <div class="specimen-block">
+              <div class="specimen-num">02</div>
+              <div><strong>三个关键量</strong><p>损失函数、梯度、学习率。每一步都只依赖当前点的梯度。</p></div>
+            </div>
+            <div class="specimen-line"></div>
+            <div class="specimen-quiz"><span>自测</span>为什么学习率过大时，损失可能不降反升？</div>
+            <div class="specimen-shadow" aria-hidden="true"></div>
+          </div>
+
+          <section class="engine-card" aria-labelledby="engineHeading">
+            <div class="engine-head">
+              <div>
+                <span class="section-kicker">本机引擎</span>
+                <h2 id="engineHeading">为这堂课待命</h2>
+              </div>
+              <span class="engine-seal" aria-hidden="true">LIVE<br>LOCAL</span>
+            </div>
+            <ul class="engine-list">
+              <li>
+                <span class="engine-icon">◎</span>
+                <div class="engine-copy"><strong>语音识别</strong><small id="asrDetail">正在检查模型…</small></div>
+                <span class="engine-state" id="asrState">检查中</span>
+              </li>
+              <li>
+                <span class="engine-icon">✎</span>
+                <div class="engine-copy"><strong>独立整理</strong><small id="llmDetail">正在检查模型…</small></div>
+                <span class="engine-state" id="llmState">检查中</span>
+              </li>
+              <li>
+                <span class="engine-icon">⌁</span>
+                <div class="engine-copy"><strong>音频回环</strong><small id="audioDetail">正在检查声卡…</small></div>
+                <span class="engine-state" id="audioState">检查中</span>
+              </li>
+            </ul>
+            <div class="engine-foot"><span id="gpuLabel">本机 · 离线可用</span><span class="dot-sep">·</span><span>无需上传</span></div>
+          </section>
+
+          <div class="privacy-note">
+            <span class="privacy-note-mark" aria-hidden="true">◌</span>
+            <p><strong>只记声音，不碰画面。</strong><br>这个原型不截屏、不读取其他应用的数据。全部处理都在本机这台电脑上完成。</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 实时工作台 ───────────────────────── -->
+    <section class="view live-view" id="liveView" aria-label="实时学习记录" hidden>
+      <div class="session-bar">
+        <div class="session-identity">
+          <button type="button" class="round-btn" id="backBtn" title="返回课程列表" aria-label="返回课程列表">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>
+          </button>
+          <div class="session-title-wrap">
+            <div class="session-eyebrow" id="sessionEyebrow">LIVE SESSION</div>
+            <h1 id="sessionTitle">这堂课</h1>
+            <div class="session-sub" id="sessionSub">—</div>
+          </div>
+        </div>
+        <div class="session-controls">
+          <div class="session-clock"><span>已记录</span><strong id="timer">00:00</strong></div>
+          <span class="status-pill" id="statusPill">等待声音</span>
+          <button type="button" class="stop-btn" id="stopBtn">结束并定稿</button>
+        </div>
+      </div>
+
+      <div class="waiting-banner" id="waitingBanner" hidden>
+        <span class="waiting-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 16 0"/><rect x="3" y="11" width="4" height="7" rx="2"/><rect x="17" y="11" width="4" height="7" rx="2"/></svg>
+        </span>
+        <div><strong>现在请切换到视频窗口并播放</strong><span>听到第一段声音才会开始计时，切窗口的时间不会算进去。</span></div>
+        <span class="waiting-device" id="waitDevice"></span>
+      </div>
+      <div class="session-alert" id="sessionAlert" hidden></div>
+
+      <div class="workspace">
+        <section class="panel transcript-panel" id="transcriptPanel" aria-labelledby="transcriptHeading">
+          <header class="panel-head">
+            <div>
+              <span class="panel-kicker">LIVE TRANSCRIPT</span>
+              <h2 id="transcriptHeading">实时字幕</h2>
+            </div>
+            <span class="panel-count" id="segmentCount">0 段</span>
+          </header>
+          <div class="transcript-scroll" id="transcriptScroll">
+            <div class="transcript-empty" id="transcriptEmpty">
+              <div class="listen-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <p id="transcriptEmptyTitle">声音响起后，字会跟着出现。</p>
+              <span id="transcriptEmptyText">开始记录后，请切换到视频窗口并播放。</span>
+            </div>
+            <div class="transcript-list" id="transcriptList" aria-live="polite"></div>
+            <div class="interim-line" id="interimLine" hidden><span class="interim-dot" aria-hidden="true"></span><span id="interimText"></span></div>
+          </div>
+          <footer class="panel-foot"><span>本机语音识别</span><span class="dot-sep">·</span><span>专有名词、数字可能有同音误差</span></footer>
+        </section>
+
+        <section class="panel notes-panel" aria-labelledby="notesHeading">
+          <header class="panel-head notes-head">
+            <div>
+              <span class="panel-kicker">STUDY NOTES</span>
+              <h2 id="notesHeading">学习文档</h2>
+            </div>
+            <div class="notes-head-right">
+              <span class="note-status" id="noteStatus">准备整理</span>
+              <div class="export-actions" id="exportActions" hidden>
+                <button type="button" class="export-btn" data-export="md">下载 Markdown</button>
+                <button type="button" class="export-btn export-primary" data-export="html">可打印 HTML</button>
+              </div>
+            </div>
+          </header>
+          <div class="notes-scroll" id="notesScroll">
+            <div class="summary-card is-empty" id="summaryCard">
+              <span class="summary-kicker">一句话概览</span>
+              <p id="summaryText">等模型听完第一小段，这里会出现这节课的概览。</p>
+            </div>
+            <div class="notes-empty" id="notesEmpty">
+              <span class="notes-empty-mark" aria-hidden="true">✦</span>
+              <p>笔记会随着讲解，一段一段地长出来。</p>
+              <span>先专心看视频。实时草稿在结束后会被整理为完整学案。</span>
+            </div>
+            <div id="sectionsList" class="sections-list"></div>
+            <section class="note-block" id="termsSection" hidden>
+              <h3>关键术语</h3>
+              <dl class="terms-list" id="termsList"></dl>
+            </section>
+            <section class="note-block" id="quizSection" hidden>
+              <h3>自测题</h3>
+              <div class="quiz-list" id="quizList"></div>
+            </section>
+            <section class="note-block note-block-soft" id="pitfallsSection" hidden>
+              <h3>易错点</h3>
+              <ul class="note-bullets" id="pitfallsList"></ul>
+            </section>
+            <section class="note-block note-block-warm" id="uncertainSection" hidden>
+              <h3>待核对</h3>
+              <ul class="note-bullets" id="uncertainList"></ul>
+            </section>
+            <footer class="notes-foot" id="notesFoot">实时草稿 · 定稿后会重新整理全文</footer>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+  <div class="loading-screen" id="loadingScreen"><span class="loading-mark" aria-hidden="true">▶</span><p>正在打开随堂记…</p></div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

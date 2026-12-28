@@ -1,0 +1,73 @@
+{
+  "base": "http://127.0.0.1:8765",
+  "screenshots": [
+    "D:\\Project\\git\\live-study-notes\\artifacts\\screenshots\\home.png",
+    "D:\\Project\\git\\live-study-notes\\artifacts\\screenshots\\live.png",
+    "D:\\Project\\git\\live-study-notes\\artifacts\\screenshots\\final.png",
+    "D:\\Project\\git\\live-study-notes\\artifacts\\screenshots\\home-after.png"
+  ],
+  "checks": {
+    "home": {
+      "title": "随堂记 · 本地实时学习文档",
+      "homeVisible": true,
+      "asr": "就绪",
+      "llm": "就绪",
+      "devices": [
+        "扬声器 (Realtek(R) Audio)（默认播放设备）",
+        "XG27AQDMES (NVIDIA High Definition Audio)"
+      ],
+      "demoVisible": true,
+      "startDisabled": false,
+      "historyCount": 0
+    },
+    "fileTab": {
+      "fileShown": true,
+      "loopbackHidden": true
+    },
+    "liveStart": {
+      "title": "示例课：梯度下降与学习率",
+      "subtitle": "本地文件 · 示例课：梯度下降与学习率.wav · 中文讲解 · 12月28日 18:13",
+      "status": "正在聆听"
+    },
+    "liveMid": {
+      "status": "正在聆听",
+      "timer": "00:28",
+      "lines": 4,
+      "sections": 1,
+      "notes": "本节课通过山坡比喻引入梯度下降，说明学习率的重要性在于决定步长，从而影响模型向损失函数最小值方向移动。",
+      "noteStatus": "刚刚更新 · 18:14:20"
+    },
+    "final": {
+      "title": "示例课：梯度下降与学习率",
+      "timer": "01:34",
+      "status": "已定稿",
+      "segments": 12,
+      "sections": 5,
+      "headings": [
+        "梯度下降的直观类比",
+        "参数更新规则与学习率作用",
+        "损失曲线与学习率调整",
+        "凸函数与局部最小值风险",
+        "核心要点总结"
+      ],
+      "sectionTimes": [
+        "00:00 – 00:26",
+        "00:26 – 00:52",
+        "00:53 – 01:06",
+        "01:07 – 01:19",
+        "01:20 – 01:34"
+      ],
+      "terms": 6,
+      "quiz": 4,
+      "summary": "本课讲解梯度下降的核心机制，明确损失函数、梯度和学习率的作用，指出学习率选择对收敛的影响，以及在非凸函数中可能陷入局部最小值的风险。",
+      "exportVisible": true
+    },
+    "after": {
+      "historyCount": 1,
+      "firstTitle": "示例课：梯度下降与学习率",
+      "resumeHidden": true,
+      "startDisabled": false
+    }
+  },
+  "errors": []
+}

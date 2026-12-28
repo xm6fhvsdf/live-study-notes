@@ -1,0 +1,8 @@
+# 随堂记 Python dependencies.
+# CUDA DLLs (cuBLAS / cuDNN / cudart) and llama.cpp are downloaded separately
+# by scripts/setup_assets.py into vendor/ so no system CUDA toolkit is needed.
+fastapi==0.169.0
+uvicorn[standard]==0.58.0
+httpx==0.29.0
+faster-whisper==1.2.1
+pyaudiowpatch==0.2.12.9

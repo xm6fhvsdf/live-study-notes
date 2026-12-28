@@ -1,0 +1,11 @@
+.venv/
+.tmp/
+.cache/
+.acl-recovery/
+__pycache__/
+*.pyc
+data/logs/
+data/sessions/
+data/uploads/
+models/
+vendor/
